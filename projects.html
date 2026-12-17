@@ -14,8 +14,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/flowtix.css?v=20261217">
-<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="assets/flowtix.css?v=20261217b">
+<script>(function(){var h=document.documentElement,l=null,q=/[?&]lang=(ro|en)\b/.exec(location.search);try{if(q)localStorage.setItem('flowtix-lang',q[1]);l=q?q[1]:localStorage.getItem('flowtix-lang')}catch(e){l=q?q[1]:null}if(l!=='ro'&&l!=='en'){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();l=n.indexOf('ro')===0?'ro':'en'}h.lang=l;h.className='js'+(l==='ro'?' i18n-wait':'')})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +31,7 @@
       <a href="index.html#proof">Proof</a>
       <a href="index.html#how">How it works</a>
       <a href="projects.html" aria-current="page">Projects</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ro" aria-pressed="false">RO</button></div>
       <a class="nav-cta" href="#contact">Talk to us</a>
     </nav>
   </div>
@@ -42,7 +43,7 @@
   <canvas class="flow" data-flow aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="page-mark" data-flow-anchor><img src="assets/flowtix-mark.png" alt="" width="256" height="256"></div>
-    <h1><span class="ln"><span>Our projects</span></span></h1>
+    <h1 data-i18n="projects-h1"><span class="ln"><span>Our projects</span></span></h1>
     <p class="lead">Four products in our first months. Built, shipped, running.</p>
     <nav class="jump" aria-label="Projects">
       <a href="#it-agent">Flowtix IT Agent</a><a href="#optitsm">OptiTSM</a><a href="#traffic">Flowtix Traffic</a><a href="#store">Online store</a>
@@ -116,13 +117,12 @@
   <div class="p-side">
     <h2>Flowtix Traffic</h2>
     <span class="status">Field analysis in Brașov</span>
-    <div><div class="label">Built with</div><p>.NET 8, Docker, GTFS-Realtime, MQTT, DATEX II</p></div>
   </div>
   <div class="p-main">
-    <p class="big">Smarter green lights from multiple real-time traffic data sources. A software layer over any intersection, with no new sensors in the road. The product Flowtix started with.</p>
+    <p class="big">Traffic optimization that is pure software, integrated with AI. It works over any intersection, with no new sensors in the road. The product Flowtix started with.</p>
     <h3>Results from the Brașov analysis</h3>
     <div class="tbl-wrap">
-      <table class="results">
+      <table class="results" data-i18n="traffic-table">
         <thead><tr><th scope="col">Indicator</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
         <tbody>
           <tr><td>Average waiting time</td><td>37 s</td><td>25.5 s</td><td class="gain">−31%</td></tr>
@@ -133,17 +133,17 @@
         </tbody>
       </table>
     </div>
-    <p class="note">One intersection (Strada Lungă × Nicolae Iorga), three weekdays compared before and after the optimized signal plans went live. Real traffic, in sun, rain and light snow. Waiting time dropped on every test day: −36%, −23%, −37%.</p>
+    <p class="note">Measured in real traffic at one intersection in Brașov, before and after optimization. Waiting time dropped on every test day: −36%, −23%, −37%.</p>
     <h3>What it does</h3>
     <ul>
-      <li>Measures delay on every approach from live traffic data, including streets with no signals.</li>
-      <li>Recalculates cycle, green splits and green-wave offsets, with public transport priority.</li>
-      <li>Detects incidents against history, looks for the cause and suggests actions for dispatch, local police and city hall.</li>
-      <li>Smart-city modules: air quality, variable message signs, parking guidance, DATEX II export.</li>
+      <li>Monitors traffic across the city in real time, including streets with no signals.</li>
+      <li>Optimizes signal timings and coordinates intersections, with public transport priority.</li>
+      <li>Detects incidents and suggests actions for dispatch, local police and city hall.</li>
+      <li>Smart-city modules: air quality, variable message signs, parking guidance.</li>
     </ul>
     <h3>You stay in control</h3>
     <ul>
-      <li>Predictions are scored against reality every day, and the accuracy is shown.</li>
+      <li>The platform's accuracy is checked against real traffic every day, and shown.</li>
       <li>Control goes from recommendation, to operator approval, to autonomous, with safety limits, rollback and an emergency stop.</li>
       <li>Runs on-premises, with an audit trail for every command.</li>
     </ul>
@@ -199,6 +199,7 @@
   </div>
 </footer>
 
-<script src="assets/flowtix.js?v=20261217" defer></script>
+<script src="assets/flowtix-i18n.js?v=20261217b" onerror="document.documentElement.classList.remove('i18n-wait')"></script>
+<script src="assets/flowtix.js?v=20261217b" defer></script>
 </body>
 </html>

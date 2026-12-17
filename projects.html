@@ -1,163 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our projects — Flowtix</title>
 <meta name="description" content="Flowtix IT Agent, OptiTSM, Flowtix Traffic and an online store: what each Flowtix project does, the results, and what runs where.">
+<meta name="theme-color" content="#04082B">
+<meta property="og:title" content="Our projects — Flowtix">
+<meta property="og:description" content="Four products in our first months. Built, shipped, running.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flowtixsystems.com/projects.html">
+<meta property="og:image" content="https://flowtixsystems.com/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<style>
-:root{
-  --bg:#0B1220; --bg2:#101A2C; --panel:#141F33; --line:#24324A; --ink:#F2F5F9; --muted:#9FB0C6;
-  --go:#3DDC84; --go-ink:#0B1220; --wait:#F2B84B;
-  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --text:'Instrument Sans','Segoe UI',system-ui,sans-serif;
-  --wrap:1200px; --pad:clamp(20px,5vw,64px);
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.6}
-img{max-width:100%;display:block}
-a{color:var(--go)} a:hover{color:#fff}
-a:focus-visible,button:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:4px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-p{text-wrap:pretty}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--panel);padding:8px 12px;z-index:10}
-
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,18,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{width:38px;height:38px}
-.brand span{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.02em}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:16px;font-weight:500}
-.nav a{color:var(--ink);text-decoration:none;padding:8px 0}
-.nav a:hover{color:var(--go)}
-.nav .cta{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;background:var(--go);color:var(--go-ink);border-radius:8px;font-weight:700}
-.nav .cta:hover{background:#fff;color:var(--go-ink)}
-
-/* hero */
-.hero .wrap{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(56px,7vw,96px)}
-.hero h1{font-size:clamp(44px,8vw,112px);line-height:.92;font-variation-settings:'opsz' 96}
-.hero h1 .go{color:var(--go)}
-.hero .sub{margin-top:32px;max-width:720px;font-size:clamp(20px,2vw,26px);line-height:1.45;color:var(--muted)}
-.hero .sub strong{color:var(--ink);font-weight:600}
-.actions{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:8px;font-weight:700;font-size:18px;text-decoration:none}
-.btn-go{background:var(--go);color:var(--go-ink)}
-.btn-go:hover{background:#fff;color:var(--go-ink)}
-.btn-ghost{color:var(--ink);text-underline-offset:6px}
-
-/* before / after */
-.section{padding-top:clamp(80px,10vw,140px)}
-.h2{font-size:clamp(36px,5vw,72px);line-height:1.0;max-width:1000px}
-.lead{margin-top:20px;max-width:680px;color:var(--muted);font-size:20px}
-.pairs{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px}
-.pair{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
-.pair .before{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--wait);text-decoration-thickness:2px}
-.pair .after{margin-top:14px;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.3}
-.pair .after::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--go);margin-right:10px;vertical-align:middle}
-
-/* proof */
-.proof{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px}
-.card{display:grid;gap:10px;align-content:start;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.card h3{font-size:24px}
-.card p{color:var(--muted);font-size:16px}
-.card .big{font-family:var(--display);font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--go);line-height:1}
-.card .status{font-size:14px;font-weight:700;color:var(--go)}
-.card .status.soon{color:var(--wait)}
-.banner{margin-top:24px;padding:28px;border-radius:12px;background:var(--go);color:var(--go-ink);font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.02em}
-
-/* results strip */
-.results-strip{margin-top:48px;padding:32px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
-.results-strip .rs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
-.results-strip h3{font-size:26px}
-.results-strip .rs-head p{color:var(--muted);font-size:16px}
-.nums{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:24px}
-.num strong{display:block;font-family:var(--display);font-size:clamp(40px,4.5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--go)}
-.num span{display:block;margin-top:6px;font-weight:600}
-.num small{display:block;color:var(--muted);font-size:15px}
-.rs-note{margin-top:20px;color:var(--muted);font-size:15px}
-.rs-note a{font-weight:600}
-/* projects page */
-.intro .wrap{padding-top:clamp(56px,7vw,96px);padding-bottom:16px}
-.intro h1{font-size:clamp(48px,7vw,112px);line-height:.95}
-.intro .lead{font-size:22px}
-.jump{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
-.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
-.jump a:hover{border-color:var(--go);color:var(--go)}
-.project{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:32px 72px;scroll-margin-top:90px}
-.project:first-of-type{border-top:0}
-.p-side{flex:1 1 280px;display:grid;gap:18px;align-content:start}
-.p-side h2{font-size:clamp(34px,3.6vw,48px);line-height:1.02}
-.p-side .status{font-size:14px;font-weight:700;color:var(--go)}
-.p-side .status.soon{color:var(--wait)}
-.p-side .label{font-size:14px;font-weight:600;color:var(--muted)}
-.p-side p{font-size:16px}
-.p-main{flex:999 1 600px;min-width:0;max-width:780px}
-.p-main .big{font-family:var(--display);font-size:clamp(22px,2vw,26px);font-weight:700;line-height:1.35}
-.p-main h3{margin-top:32px;font-size:18px;font-weight:700;color:var(--go)}
-.p-main ul{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;color:#D5DEE9}
-.p-main .stats{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 40px}
-.p-main .stats strong{display:block;font-family:var(--display);font-size:28px;font-weight:800;color:var(--go);line-height:1}
-.p-main .stats span{font-size:14px;color:var(--muted)}
-.tbl-wrap{margin-top:12px;overflow-x:auto}
-table.results{width:100%;border-collapse:collapse;font-size:17px}
-.results th,.results td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.results th{font-size:14px;color:var(--muted);font-weight:600}
-.results td.gain{font-weight:800;color:var(--go)}
-.note{margin-top:12px;font-size:15px;color:var(--muted)}
-
-/* steps */
-.steps{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 48px;counter-reset:s}
-.step{border-top:3px solid var(--go);padding-top:20px}
-.step::before{counter-increment:s;content:counter(s);display:block;font-family:var(--display);font-size:48px;font-weight:800;color:var(--go);line-height:1}
-.step h3{margin-top:12px;font-size:26px}
-.step p{margin-top:8px;color:var(--muted)}
-
-/* contact */
-.contact{margin-top:clamp(80px,10vw,140px);background:var(--go);color:var(--go-ink)}
-.contact .wrap{padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px 64px}
-.contact h2{font-size:clamp(40px,6vw,88px);line-height:.96;max-width:760px}
-.contact p{margin-top:20px;font-size:22px;max-width:620px}
-.contact-list{flex:1 1 300px;display:grid;gap:10px;justify-items:start;font-size:19px}
-.contact-list a{color:var(--go-ink);font-weight:700;text-underline-offset:5px}
-.contact-list a:hover{color:#fff}
-.contact-list .mail{font-size:clamp(22px,2.4vw,30px);font-family:var(--display);text-decoration:none;border-bottom:3px solid var(--go-ink)}
-.foot{background:var(--go-ink);color:var(--muted);font-size:15px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:22px;padding-bottom:22px}
-.foot strong{color:var(--ink)}
-</style>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/flowtix.css?v=20261217">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
-<header class="top">
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/flowtix-mark.png" alt="" width="38" height="38"><span>Flowtix</span></a>
-    <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="assets/flowtix-mark.png" alt="" width="36" height="36"><span>Flowtix</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Main">
       <a href="index.html#automate">What we automate</a>
       <a href="index.html#build">What we build</a>
       <a href="index.html#proof">Proof</a>
       <a href="index.html#how">How it works</a>
-      <a href="#" aria-current="page">Projects</a>
-      <a class="cta" href="#contact">Talk to us</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a class="nav-cta" href="#contact">Talk to us</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<section class="intro">
+<section class="page-hero t-dark">
+  <canvas class="flow" data-flow aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1>Our projects</h1>
+    <div class="page-mark" data-flow-anchor><img src="assets/flowtix-mark.png" alt="" width="256" height="256"></div>
+    <h1><span class="ln"><span>Our projects</span></span></h1>
     <p class="lead">Four products in our first months. Built, shipped, running.</p>
     <nav class="jump" aria-label="Projects">
       <a href="#it-agent">Flowtix IT Agent</a><a href="#optitsm">OptiTSM</a><a href="#traffic">Flowtix Traffic</a><a href="#store">Online store</a>
@@ -165,6 +50,7 @@ table.results{width:100%;border-collapse:collapse;font-size:17px}
   </div>
 </section>
 
+<div class="projects t-light edge">
 <div class="wrap">
 
 <section id="it-agent" class="project">
@@ -202,10 +88,10 @@ table.results{width:100%;border-collapse:collapse;font-size:17px}
   <div class="p-main">
     <p class="big">A sovereign ServiceNow alternative. ITSM and CMDB in one codebase for the whole IT-service lifecycle, on-prem or cloud, AI-native, built for the regulated mid-market: energy, utilities, banks, public sector, NIS2.</p>
     <div class="stats">
-      <div><strong>355K</strong><span>lines of code</span></div>
-      <div><strong>4,300+</strong><span>automated tests</span></div>
-      <div><strong>15+</strong><span>connectors: Entra ID, AD, SCCM, Azure</span></div>
-      <div><strong>30</strong><span>CI classes in the CMDB</span></div>
+      <div><strong data-count="355" data-suffix="K">355K</strong><span>lines of code</span></div>
+      <div><strong data-count="4300" data-suffix="+">4,300+</strong><span>automated tests</span></div>
+      <div><strong data-count="15" data-suffix="+">15+</strong><span>connectors: Entra ID, AD, SCCM, Azure</span></div>
+      <div><strong data-count="30">30</strong><span>CI classes in the CMDB</span></div>
     </div>
     <h3>What's in the platform</h3>
     <ul>
@@ -229,12 +115,12 @@ table.results{width:100%;border-collapse:collapse;font-size:17px}
 <section id="traffic" class="project">
   <div class="p-side">
     <h2>Flowtix Traffic</h2>
-    <span class="status soon">Field pilot completed in Brașov</span>
-    <div><div class="label">Built with</div><p>.NET 8, Docker, live navigation data, OpenStreetMap, GTFS-Realtime, MQTT, DATEX II</p></div>
+    <span class="status">Field analysis in Brașov</span>
+    <div><div class="label">Built with</div><p>.NET 8, Docker, GTFS-Realtime, MQTT, DATEX II</p></div>
   </div>
   <div class="p-main">
-    <p class="big">Smarter green lights from live navigation data. A software layer over any intersection, with no new sensors in the road. The product Flowtix started with.</p>
-    <h3>Results from the Brașov pilot</h3>
+    <p class="big">Smarter green lights from multiple real-time traffic data sources. A software layer over any intersection, with no new sensors in the road. The product Flowtix started with.</p>
+    <h3>Results from the Brașov analysis</h3>
     <div class="tbl-wrap">
       <table class="results">
         <thead><tr><th scope="col">Indicator</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
@@ -259,7 +145,7 @@ table.results{width:100%;border-collapse:collapse;font-size:17px}
     <ul>
       <li>Predictions are scored against reality every day, and the accuracy is shown.</li>
       <li>Control goes from recommendation, to operator approval, to autonomous, with safety limits, rollback and an emergency stop.</li>
-      <li>Runs on-premises, with a daily cost cap on traffic data and an audit trail for every command.</li>
+      <li>Runs on-premises, with an audit trail for every command.</li>
     </ul>
   </div>
 </section>
@@ -286,29 +172,33 @@ table.results{width:100%;border-collapse:collapse;font-size:17px}
 </section>
 
 </div>
+</div>
 </main>
 
-<section id="contact" class="contact">
+<section id="contact" class="contact t-signal edge">
   <div class="wrap">
-    <div>
-      <h2>What's eating your team's time?</h2>
+    <h2 class="display">What's eating your team's time?</h2>
+    <div class="contact-row">
       <p>Tell us. We'll show you how to cut it in half.</p>
-    </div>
-    <div class="contact-list">
-      <a class="mail" href="mailto:flowtixsystems@gmail.com">flowtixsystems@gmail.com</a>
-      <a href="tel:+40741782060">+40 741 782 060</a>
-      <a href="https://www.linkedin.com/company/flowtix-systems" rel="noopener">LinkedIn</a>
-      <span>Bucharest, Romania</span>
+      <div class="contact-list">
+        <a class="mail" href="mailto:flowtixsystems@gmail.com">flowtixsystems@gmail.com</a>
+        <a href="tel:+40741782060">+40 741 782 060</a>
+        <a href="https://www.linkedin.com/company/flowtix-systems" rel="noopener">LinkedIn</a>
+        <span>Bucharest, Romania</span>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap">
+<footer class="foot t-dark" data-scrub>
+  <div class="foot-mark" aria-hidden="true">Flowtix</div>
+  <div class="wrap foot-row">
     <strong>© 2026 FLOWTIX S.R.L.</strong>
     <span>Bucharest, Romania</span>
     <span>flowtixsystems.com</span>
   </div>
 </footer>
+
+<script src="assets/flowtix.js?v=20261217" defer></script>
 </body>
 </html>
